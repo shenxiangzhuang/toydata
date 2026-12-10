@@ -6,7 +6,6 @@
 
 [![Python](https://img.shields.io/pypi/pyversions/toydata.svg?color=%2334D058)](https://pypi.org/project/toydata/)
 [![PyPI](https://img.shields.io/pypi/v/toydata?color=%2334D058&label=pypi%20package)](https://pypi.org/project/toydata/)
-![Codecov](https://codecov.io/gh/shenxiangzhuang/toydata/branch/master/graph/badge.svg)
 [![Documentation](https://github.com/shenxiangzhuang/toydata/actions/workflows/docs.yml/badge.svg)](https://github.com/shenxiangzhuang/toydata/actions/workflows/docs.yml)
 [![Python CI](https://github.com/shenxiangzhuang/toydata/actions/workflows/ci.yml/badge.svg)](https://github.com/shenxiangzhuang/toydata/actions/workflows/ci.yml)
 
@@ -50,7 +49,7 @@ assert list(scores) == ["Ada", "Grace"]
 
 ## Development
 
-Install [uv](https://docs.astral.sh/uv/) **0.13.12** and [just](https://just.systems/), then run:
+Install [uv](https://docs.astral.sh/uv/) **0.13.13** and [just](https://just.systems/), then run:
 
 ```sh
 just setup

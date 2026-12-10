@@ -1,6 +1,6 @@
 # Contributing
 
-Use Python 3.15+, uv 0.13.12 and just. `just setup` installs the locked development environment; `just hooks` installs prek hooks for this checkout.
+Use Python 3.15+, uv 0.13.13 and just. `just setup` installs the locked development environment; `just hooks` installs prek hooks for this checkout.
 
 | Command | Purpose |
 | --- | --- |
@@ -24,4 +24,4 @@ Run `uv lock --upgrade` deliberately when updating dependencies; commit the resu
 2. Merge the verified change, then publish a GitHub release tagged `v<version>`. The workflow verifies the tag, runs validation and builds the distributions before uploading the validated artifacts.
 3. Configure PyPI's Trusted Publisher for this repository, `.github/workflows/release.yml` and the `pypi` GitHub environment. Publishing uses OIDC rather than an API token.
 
-For documentation deployment, select **GitHub Actions** as the repository's Pages source. PRs build documentation without deploying; pushes to `master` deploy the generated artifact. These repository and PyPI settings must be configured by a maintainer before the first deployment. Codecov uploads use the repository's `CODECOV_TOKEN` secret.
+For documentation deployment, select **GitHub Actions** as the repository's Pages source. PRs build documentation without deploying; pushes to `master` deploy the generated artifact. These repository and PyPI settings must be configured by a maintainer before the first deployment.
