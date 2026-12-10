@@ -1,0 +1,52 @@
+[project]
+site_name = "ToyData"
+site_url = "https://shenxiangzhuang.github.io/toydata/"
+site_description = "Learning data structures with readable Python code"
+repo_url = "https://github.com/shenxiangzhuang/toydata"
+repo_name = "shenxiangzhuang/toydata"
+edit_uri = "edit/master/docs/"
+nav = [
+  { Home = "index.md" },
+  { Structures = [
+    { "Lists and stacks" = "structures/lists.md" },
+    { "Queues and priorities" = "structures/queues.md" },
+    { "Maps and search trees" = "structures/maps.md" },
+    { "Binary trees" = "structures/trees.md" },
+    { Graphs = "structures/graphs.md" },
+  ] },
+  { "API reference" = "api.md" },
+  { Development = "development.md" },
+  { Changelog = "CHANGELOG.md" },
+]
+
+[project.theme]
+variant = "modern"
+features = ["content.code.copy", "navigation.sections", "navigation.top"]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "teal"
+toggle = { icon = "material/weather-sunny", name = "Switch to dark mode" }
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "cyan"
+toggle = { icon = "material/weather-night", name = "Switch to light mode" }
+
+[project.markdown_extensions]
+tables = {}
+admonition = {}
+"pymdownx.superfences" = {}
+"pymdownx.snippets" = { check_paths = true }
+
+[project.plugins.search]
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+show_source = false
+show_signature_annotations = true
+members_order = "source"

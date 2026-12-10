@@ -1,71 +1,20 @@
+# ToyData
 
-<p align="center" style="font-size:40px; margin:0px 10px 0px 10px">
-    <em>ToyData</em>
-</p>
-<p align="center">
-    <em>Learning Data Structures with toy code</em>
-</p>
+Learn classic data structures through readable Python implementations. The library has no runtime dependencies and requires Python 3.15+.
 
-<p align="center">
-<a href="https://codecov.io/gh/shenxiangzhuang/toydata" target="_blank">
-    <img src="https://codecov.io/gh/shenxiangzhuang/toydata/branch/master/graph/badge.svg" alt="Coverage">
-</a>
-<a href="https://pypi.org/project/toydata" target="_blank">
-    <img src="https://badge.fury.io/py/toydata.svg" alt="PyPI Package">
-</a>
-</p>
+```sh
+pip install toydata
+```
 
+```python
+from toydata import ArrayStack
 
-![](https://github.com/shenxiangzhuang/toydata/raw/master/toydata.png)
+stack = ArrayStack[str]()
+stack.push("hello")
+assert stack.top() == "hello"
+assert stack.pop() == "hello"
+```
 
+Start with [lists and stacks](structures/lists.md), then explore [queues](structures/queues.md), [maps](structures/maps.md), [trees](structures/trees.md) and [graphs](structures/graphs.md). The [API reference](api.md) documents public operations and signatures.
 
-There are some simple implementations of classic data structures,
-and I am trying to do this with an easy-to-read style.
-
-
-# Installation
-`pip install toydata`
-
->Note that: If you had change the default mirror of pip to another one,
->such as *https://pypi.tuna.tsinghua.edu.cn/simple* or *http://pypi.douban.com/simple* , you may have to install with `pip install toydata -i https://pypi.org/simple`
-
-
-# Documentation
-- [http://datahonor.com/toydata/](http://datahonor.com/toydata/)
-
-
-# Data Structures
-
-- [x] Stack: ArrayStack, LinkedStack
-- [x] Queue: ArrayQueue, ArrayDeque
-- [x] Deque: LinkedDeque
-- [x] Positional List: PositionalList
-- [x] Priority Queues: UnsortedPriorityQueue, SortedPriorityQueue, HeapPriorityQueue
-- [x] LinkedLists: Singlellist, Doublellist
-- [x] Hash Tables: ChainHashMap, ProbeHashMap, SortedTableMap
-- [x] Trees: LinkedBinaryTree
-- [x] Search Trees: AVLTreeMap, SplayTreeMap, RedBlackTreeMap
-- [x] Graph: Adjacency Map, DFS/BFS, Floyd-Warshall
-
-
-
-# References
-
-## Books
-
-[*Data Structures and Algorithms in Python, Michael T. Goodrich*](https://www.amazon.com/Structures-Algorithms-Python-Michael-Goodrich/dp/1118290275/ref=sr_1_4?qid=1580122939&refinements=p_27%3AMichael+T.+Goodrich&s=books&sr=1-4&text=Michael+T.+Goodrich)
-is the **main reference** of the implementations.
-
-Note that there is a book named [*Data Structures and Algorithms in C++, Michael T. Goodrich*](https://www.amazon.com/Data-Structures-Algorithms-Michael-Goodrich/dp/0470383275/ref=sr_1_2?qid=1580122957&refinements=p_27%3AMichael+T.+Goodrich&s=books&sr=1-2&text=Michael+T.+Goodrich) which use C++ to implement these data structures.
-
-And [*Data Structures Using C, Reema Thareja*](https://www.amazon.in/Data-Structures-Using-Reema-Thareja/dp/0198099304/ref=sr_1_1?qid=1580122713&refinements=p_27%3AReema+Thareja&s=books&sr=1-1) is also a great book that implement these data structures using C.
-
-
-## Courses
-There some courses that use the book(*Data Structures and Algorithms in Python*) as textbook.(Tell me please, if you know other courses use it:-)
-
-1. [数据结构与算法-Python (2019秋季)，武汉大学](http://xpzhang.me/)
-   >Great lecture notes.
-
-2. [Jenny's lectures CS/IT NET&JRF](https://www.youtube.com/channel/UCM-yUTYGmrNvKOCcAl21g3w/playlists)
-   >Jenny makes everything clear！
+The implementations follow *Data Structures and Algorithms in Python* by Goodrich, Tamassia and Goldwasser. Complexity claims refer to the implementation in this repository. See the [changelog](CHANGELOG.md) for compatibility changes.

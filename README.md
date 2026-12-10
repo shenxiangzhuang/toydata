@@ -1,71 +1,52 @@
+# ToyData
 
-<p align="center" style="font-size:40px; margin:0px 10px 0px 10px">
-    <em>ToyData</em>
-</p>
-<p align="center">
-    <em>Learning Data Structures with toy code</em>
-</p>
+**Learning data structures with readable Python code.**
 
-<p align="center">
-<a href="https://codecov.io/gh/shenxiangzhuang/toydata" target="_blank">
-    <img src="https://codecov.io/gh/shenxiangzhuang/toydata/branch/master/graph/badge.svg" alt="Coverage">
-</a>
-<a href="https://pypi.org/project/toydata" target="_blank">
-    <img src="https://badge.fury.io/py/toydata.svg" alt="PyPI Package">
-</a>
-</p>
+ToyData implements linked lists, stacks, queues, priority queues, maps, balanced search trees and graphs from scratch. It has no runtime dependencies and requires **Python 3.15 or newer**.
 
+```sh
+pip install toydata
+```
 
-![](https://github.com/shenxiangzhuang/toydata/raw/master/toydata.png)
+```python
+from toydata import ArrayStack, AVLTreeMap
 
+stack = ArrayStack[str]()
+stack.push("hello")
+assert stack.pop() == "hello"
 
-There are some simple implementations of classic data structures,
-and I am trying to do this with an easy-to-read style.
+scores = AVLTreeMap[str, int]()
+scores["Ada"] = 10
+scores["Grace"] = 20
+assert list(scores) == ["Ada", "Grace"]
+```
 
+| Structures | Implementations |
+| --- | --- |
+| Lists | `Singlellist`, `Doublellist`, `PositionalList` |
+| Stacks | `ArrayStack`, `LinkedStack` |
+| Queues and deques | `ArrayQueue`, `LinkedQueue`, `ArrayDeque`, `LinkedDeque` |
+| Priority queues | `UnsortedPriorityQueue`, `SortedPriorityQueue`, `HeapPriorityQueue` |
+| Maps | `UnsortedTableMap`, `ChainHashMap`, `ProbeHashMap`, `SortedTableMap` |
+| Trees | `LinkedBinaryTree`, `TreeMap`, `AVLTreeMap`, `SplayTreeMap`, `RedBlackTreeMap` |
+| Graphs | Adjacency maps, DFS, BFS and transitive closure |
 
-# Installation
-`pip install toydata`
+[Documentation](https://shenxiangzhuang.github.io/toydata/) · [Contributing](CONTRIBUTING.md) · [Changes](docs/CHANGELOG.md)
 
->Note that: If you had change the default mirror of pip to another one,
->such as *https://pypi.tuna.tsinghua.edu.cn/simple* or *http://pypi.douban.com/simple* , you may have to install with `pip install toydata -i https://pypi.org/simple`
+## Development
 
+Install [uv](https://docs.astral.sh/uv/) **0.13.12** and [just](https://just.systems/), then run:
 
-# Documentation
-- [http://datahonor.com/toydata/](http://datahonor.com/toydata/)
+```sh
+just setup
+just hooks
+just check
+```
 
+`just check` runs Ruff, ty, pytest with a 90% coverage gate, the strict Zensical documentation build, package construction and isolated distribution verification. `just test tests/test_stack.py` runs a focused test file; add `--no-cov` when running only a subset.
 
-# Data Structures
+## Reference and license
 
-- [x] Stack: ArrayStack, LinkedStack
-- [x] Queue: ArrayQueue, ArrayDeque
-- [x] Deque: LinkedDeque
-- [x] Positional List: PositionalList
-- [x] Priority Queues: UnsortedPriorityQueue, SortedPriorityQueue, HeapPriorityQueue
-- [x] LinkedLists: Singlellist, Doublellist
-- [x] Hash Tables: ChainHashMap, ProbeHashMap, SortedTableMap
-- [x] Trees: LinkedBinaryTree
-- [x] Search Trees: AVLTreeMap, SplayTreeMap, RedBlackTreeMap
-- [x] Graph: Adjacency Map, DFS/BFS, Floyd-Warshall
+The main reference is *Data Structures and Algorithms in Python* by Michael T. Goodrich, Roberto Tamassia and Michael H. Goldwasser. Implementations prioritize clarity for learning over production performance.
 
-
-
-# References
-
-## Books
-
-[*Data Structures and Algorithms in Python, Michael T. Goodrich*](https://www.amazon.com/Structures-Algorithms-Python-Michael-Goodrich/dp/1118290275/ref=sr_1_4?qid=1580122939&refinements=p_27%3AMichael+T.+Goodrich&s=books&sr=1-4&text=Michael+T.+Goodrich)
-is the **main reference** of the implementations.
-
-Note that there is a book named [*Data Structures and Algorithms in C++, Michael T. Goodrich*](https://www.amazon.com/Data-Structures-Algorithms-Michael-Goodrich/dp/0470383275/ref=sr_1_2?qid=1580122957&refinements=p_27%3AMichael+T.+Goodrich&s=books&sr=1-2&text=Michael+T.+Goodrich) which use C++ to implement these data structures.
-
-And [*Data Structures Using C, Reema Thareja*](https://www.amazon.in/Data-Structures-Using-Reema-Thareja/dp/0198099304/ref=sr_1_1?qid=1580122713&refinements=p_27%3AReema+Thareja&s=books&sr=1-1) is also a great book that implement these data structures using C.
-
-
-## Courses
-There some courses that use the book(*Data Structures and Algorithms in Python*) as textbook.(Tell me please, if you know other courses use it:-)
-
-1. [数据结构与算法-Python (2019秋季)，武汉大学](http://xpzhang.me/)
-   >Great lecture notes.
-
-2. [Jenny's lectures CS/IT NET&JRF](https://www.youtube.com/channel/UCM-yUTYGmrNvKOCcAl21g3w/playlists)
-   >Jenny makes everything clear！
+Licensed under the GNU Lesser General Public License v3; see [LICENSE](LICENSE).
