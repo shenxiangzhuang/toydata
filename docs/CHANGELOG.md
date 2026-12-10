@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-10
+
 ### Changed
 
 - Consolidate dependency updates, refresh the locked toolchain and upgrade GitHub Actions.
