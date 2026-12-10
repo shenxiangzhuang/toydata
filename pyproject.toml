@@ -1,84 +1,86 @@
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14"]
+build-backend = "uv_build"
+
 [project]
 name = "toydata"
 version = "1.1.0"
-description = "Data Structures in Python"
-authors = [
-    {name = "Xiangzhuang Shen", email = "datahonor@gmail.com"}
-]
-license = {text = "LGPL v3"}
+description = "ToyData: Data Structures from Scratch"
+keywords = ["data structures", "algorithms", "education"]
+license = "LGPL-3.0-only"
+license-files = ["LICENSE"]
 readme = "README.md"
-requires-python = ">=3.8"
+authors = [{ name = "Xiangzhuang Shen", email = "datahonor@gmail.com" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+requires-python = ">=3.15"
 dependencies = []
 
-[project.optional-dependencies]
+[project.urls]
+Homepage = "https://github.com/shenxiangzhuang/toydata"
+"Bug Tracker" = "https://github.com/shenxiangzhuang/toydata/issues"
+Documentation = "https://shenxiangzhuang.github.io/toydata/"
+"Source Code" = "https://github.com/shenxiangzhuang/toydata"
+"Release Notes" = "https://github.com/shenxiangzhuang/toydata/releases"
+
+[dependency-groups]
+dev = ["prek>=0.6.0", { include-group = "lint" }, { include-group = "test" }]
+lint = ["ruff>=0.17.6", "ty>=1.1.0"]
 test = [
-    "pytest>=7.2.0",
-    "pytest-cov>=4.0.0"
+    "hypothesis>=6.112.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
 ]
-dev = [
-    "pre-commit>=2.20.0",
-    "ipython>=8.7.0"
-]
-lint = [
-    "black>=22.8.0",
-    "pylint>=2.15.3",
-    "flake8>=5.0.4",
-    "mypy>=0.981",
-    "isort>=5.11.3"
-]
-docs = [
-    "mkdocs>=1.4.0",
-    "mkdocs-material>=8.5.3",
-    "mkdocs-material-extensions>=1.0.3"
-]
+docs = ["zensical>=0.1.5", "mkdocstrings-python>=2.0.11", "pymdown-extensions>=13.1.2"]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+[tool.uv]
+required-version = "==0.13.12"
 
-# Development tool configuration
+[tool.uv.build-backend]
+source-include = ["tests/**", "examples/**", "scripts/**"]
 
-[tool.black]
-line-length = 88
+[tool.ty.src]
+include = ["src", "tests", "examples", "scripts"]
 
-[tool.isort]
-profile = "black"
-lines_between_types = 1
-
-[tool.pylint.'MASTER']
-fail-under = 8.0
-
-[tool.pylint.'MESSAGES CONTROL']
-disable = [
-    "missing-module-docstring",
-    "missing-class-docstring",
-    "too-few-public-methods",
-    "useless-super-delegation",
-]
-
-[tool.pylint.'FORMAT']
-max-line-length = 88
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "warn"
+unsound-return = "error"
+unused-ignore-comment = "warn"
 
 [tool.pytest.ini_options]
-# TODO: change cov percent from 0 to 90
-addopts = "-v --cov=toydata --cov-fail-under 0 --cov-report=term --cov-report=xml --cov-report=html"
-testpaths = [
-    "tests",
-]
-
-[tool.coverage.run]
-omit = [
-]
+addopts = "--import-mode=importlib --doctest-modules --cov=toydata --cov-report=term-missing"
+testpaths = ["src/toydata", "tests"]
 
 [tool.coverage.report]
-exclude_lines = [
-    'pragma: no cover',
-    'raise AssertionError',
-    'raise NotImplementedError',
-    'if __name__ == .__main__.:',
-    'def __repr__',
+exclude_also = [
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "def __repr__",
 ]
 fail_under = 90
 precision = 1
 skip_empty = true
 sort = "-Cover"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "B", "C4", "E", "F", "I", "PIE", "PT", "PTH", "UP", "W",
+]
+ignore = ["PT011"]
+
+[tool.ruff.format]
+docstring-code-format = true
