@@ -13,9 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: "0.13.12"
+          version: "0.13.13"
           python-version: "3.15"
       - name: Check release version
         run: test "${GITHUB_REF_NAME#v}" = "$(uv version --short)"
@@ -24,7 +24,7 @@ jobs:
       - run: uv run --locked --no-default-groups --group docs zensical build --strict
       - run: uv build --no-sources
       - run: uv run --locked python scripts/verify_dist.py
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: distributions
           path: dist/*
@@ -39,7 +39,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: distributions
           path: dist

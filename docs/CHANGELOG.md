@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Consolidate dependency updates, refresh the locked toolchain and upgrade GitHub Actions.
+- Remove Codecov uploads and its README badge; retain the local and CI coverage gate.
 - Require Python 3.15+; adopt uv/uv_build, Ruff, ty, prek, just and Zensical.
 - Move package sources to `src/` and tests to `tests/`; use lowercase module filenames (for example, `toydata.stack` and `toydata.priorityqueue`). Class names and top-level package imports remain unchanged.
 - Add typed generic containers and a `py.typed` marker; remove the redundant `toydata.__version__` export. Query the installed version with `importlib.metadata.version("toydata")`.

@@ -20,18 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: "0.13.12"
+          version: "0.13.13"
           python-version: "3.15"
           enable-cache: true
       - run: uv run --locked prek run --all-files
-      - run: uv run --locked pytest --cov-report=xml
+      - run: uv run --locked pytest
       - run: uv build --no-sources
       - run: uv run --locked python scripts/verify_dist.py
-      - name: Upload coverage
-        uses: codecov/codecov-action@v7
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./coverage.xml
-          fail_ci_if_error: true
