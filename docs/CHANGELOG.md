@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## [Unreleased]
+
+### Changed
 
 - Require Python 3.15+; adopt uv/uv_build, Ruff, ty, prek, just and Zensical.
 - Move package sources to `src/` and tests to `tests/`; preserve existing public module paths and class names.
-- Add typed generic containers and a `py.typed` marker; derive package version from distribution metadata.
+- Add typed generic containers and a `py.typed` marker; remove the redundant `toydata.__version__` export. Query the installed version with `importlib.metadata.version("toydata")`.
 - Fix linked-list tail updates, doubly linked removal, same-value replacement loops and None handling. Missing values now raise ValueError and invalid indexes raise IndexError instead of assertions.
 - Make linked-stack push/pop O(1); remove the unused list inheritance from linked stacks and queues.
 - Fix deque return values, empty access and linked-deque length.
@@ -14,13 +16,6 @@
 - Clean incident edges on graph vertex deletion, support self-loop removal, fix DFS forests and return the transitive-closure graph.
 - Add regression/property tests, a 90% coverage gate and isolated wheel/sdist checks.
 - Separate PR documentation builds from deployment and prepare PyPI Trusted Publishing.
-
-## Previous history
-
-## [Unreleased]
-
-### Changed
-- Migrate from Poetry to uv for package management
 
 ## [1.1.0] - 2023-01-05
 

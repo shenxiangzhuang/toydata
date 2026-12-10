@@ -10,7 +10,7 @@ keywords = ["data structures", "algorithms", "education"]
 license = "LGPL-3.0-only"
 license-files = ["LICENSE"]
 readme = "README.md"
-authors = [{ name = "Xiangzhuang Shen", email = "datahonor@gmail.com" }]
+authors = [{ name = "Xiangzhuang Shen", email = "shenxiangzhuang@gmail.com" }]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
