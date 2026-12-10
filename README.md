@@ -1,5 +1,20 @@
 # ToyData
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shenxiangzhuang/toydata/master/toydata.png" alt="ToyData logo">
+</p>
+
+[![Python](https://img.shields.io/pypi/pyversions/toydata.svg?color=%2334D058)](https://pypi.org/project/toydata/)
+[![PyPI](https://img.shields.io/pypi/v/toydata?color=%2334D058&label=pypi%20package)](https://pypi.org/project/toydata/)
+![Codecov](https://codecov.io/gh/shenxiangzhuang/toydata/branch/master/graph/badge.svg)
+[![Documentation](https://github.com/shenxiangzhuang/toydata/actions/workflows/docs.yml/badge.svg)](https://github.com/shenxiangzhuang/toydata/actions/workflows/docs.yml)
+[![Python CI](https://github.com/shenxiangzhuang/toydata/actions/workflows/ci.yml/badge.svg)](https://github.com/shenxiangzhuang/toydata/actions/workflows/ci.yml)
+
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![ty](https://img.shields.io/badge/types-ty-blue)](https://docs.astral.sh/ty/)
+[![prek](https://img.shields.io/badge/hooks-prek-blue)](https://prek.j178.dev/)
+[![Zensical](https://img.shields.io/badge/docs-Zensical-blue)](https://zensical.org/)
+
 **Learning data structures with readable Python code.**
 
 ToyData implements linked lists, stacks, queues, priority queues, maps, balanced search trees and graphs from scratch. It has no runtime dependencies and requires **Python 3.15 or newer**.

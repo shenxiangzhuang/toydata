@@ -20,7 +20,7 @@ Run `uv lock --upgrade` deliberately when updating dependencies; commit the resu
 
 ## Publishing
 
-1. Update `project.version` in `pyproject.toml` and the changelog, regenerate the lockfile, and run `just check`. The package reads its version from installed metadata.
+1. Update `project.version` in `pyproject.toml` and the changelog, regenerate the lockfile, and run `just check`. Query the installed version with `importlib.metadata.version("toydata")`; `pyproject.toml` is the single version source.
 2. Merge the verified change, then publish a GitHub release tagged `v<version>`. The workflow verifies the tag, runs validation and builds the distributions before uploading the validated artifacts.
 3. Configure PyPI's Trusted Publisher for this repository, `.github/workflows/release.yml` and the `pypi` GitHub environment. Publishing uses OIDC rather than an API token.
 

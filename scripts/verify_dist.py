@@ -70,7 +70,7 @@ import sys
 from pathlib import Path
 import toydata
 assert Path(toydata.__file__).is_relative_to(Path(sys.prefix))
-assert toydata.__version__ == importlib.metadata.version('toydata') == sys.argv[1]
+assert importlib.metadata.version('toydata') == sys.argv[1]
 assert {d.metadata['Name'] for d in importlib.metadata.distributions()} == {'toydata'}
 for module in pkgutil.walk_packages(toydata.__path__, 'toydata.'):
     importlib.import_module(module.name)
