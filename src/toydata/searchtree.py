@@ -1,8 +1,8 @@
 from collections.abc import Iterator
 from typing import cast
 
-from toydata.Maps import MapBase
-from toydata.Tree import LinkedBinaryTree
+from toydata.maps import MapBase
+from toydata.tree import LinkedBinaryTree
 from toydata.utils import Comparable
 
 

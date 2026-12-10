@@ -2,8 +2,8 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from toydata.Maps import SortedTableMap
-from toydata.SearchTree import AVLTreeMap, RedBlackTreeMap, SplayTreeMap, TreeMap
+from toydata.maps import SortedTableMap
+from toydata.searchtree import AVLTreeMap, RedBlackTreeMap, SplayTreeMap, TreeMap
 
 
 class TestAVLTreeMap:

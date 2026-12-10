@@ -1,6 +1,6 @@
 import pytest
 
-from toydata.Tree import LinkedBinaryTree
+from toydata.tree import LinkedBinaryTree
 
 
 class TestTree:

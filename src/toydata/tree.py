@@ -2,7 +2,7 @@ from abc import ABCMeta, abstractmethod
 from collections.abc import Iterator
 from typing import cast
 
-from toydata.Queue import LinkedQueue
+from toydata.queue import LinkedQueue
 
 
 class Tree[T](metaclass=ABCMeta):

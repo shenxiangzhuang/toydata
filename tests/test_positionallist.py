@@ -1,6 +1,6 @@
 import pytest
 
-from toydata.PositionalList import PositionalList
+from toydata.positionallist import PositionalList
 
 
 class TestPositionalList:

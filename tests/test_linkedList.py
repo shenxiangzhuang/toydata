@@ -1,6 +1,6 @@
 import pytest
 
-from toydata.LinkedLists import Doublellist, Singlellist
+from toydata.linkedlists import Doublellist, Singlellist
 from toydata.utils import Empty
 
 

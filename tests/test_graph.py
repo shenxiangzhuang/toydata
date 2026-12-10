@@ -1,6 +1,6 @@
 import pytest
 
-from toydata.Graph import Graph
+from toydata.graph import Graph
 
 
 class TestGraph:
