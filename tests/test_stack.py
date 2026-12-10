@@ -1,6 +1,6 @@
 import pytest
 
-from toydata.Stack import ArrayStack, LinkedStack
+from toydata.stack import ArrayStack, LinkedStack
 from toydata.utils import Empty
 
 

@@ -1,6 +1,6 @@
 import pytest
 
-from toydata.Maps import ChainHashMap, ProbeHashMap, SortedTableMap, UnsortedTableMap
+from toydata.maps import ChainHashMap, ProbeHashMap, SortedTableMap, UnsortedTableMap
 
 
 class TestChainHashMap:

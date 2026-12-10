@@ -1,4 +1,4 @@
-from toydata.PositionalList import PositionalList
+from toydata.positionallist import PositionalList
 from toydata.utils import Comparable, Empty
 
 

@@ -4,7 +4,7 @@
 
 ```python
 from toydata import ArrayQueue
-from toydata.PriorityQueue import HeapPriorityQueue
+from toydata.priorityqueue import HeapPriorityQueue
 
 queue = ArrayQueue[int]()
 queue.enqueue(1)

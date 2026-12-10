@@ -1,6 +1,6 @@
 from typing import cast
 
-from toydata.LinkedLists import Singlellist, _DoublyLinkedBase
+from toydata.linkedlists import Singlellist, _DoublyLinkedBase
 from toydata.utils import Empty
 
 

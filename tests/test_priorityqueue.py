@@ -2,7 +2,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from toydata.PriorityQueue import HeapPriorityQueue, SortedPriorityQueue, UnsortedPriorityQueue
+from toydata.priorityqueue import HeapPriorityQueue, SortedPriorityQueue, UnsortedPriorityQueue
 from toydata.utils import Empty
 
 

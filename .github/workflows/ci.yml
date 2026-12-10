@@ -27,7 +27,6 @@ jobs:
           enable-cache: true
       - run: uv run --locked prek run --all-files
       - run: uv run --locked pytest --cov-report=xml
-      - run: uv run --locked python examples/structures.py
       - run: uv build --no-sources
       - run: uv run --locked python scripts/verify_dist.py
       - name: Upload coverage

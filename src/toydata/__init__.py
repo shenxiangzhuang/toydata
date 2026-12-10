@@ -1,11 +1,11 @@
-from .Graph import Graph
-from .LinkedLists import Doublellist, Singlellist
-from .Maps import ChainHashMap, ProbeHashMap, SortedTableMap
-from .PositionalList import PositionalList
-from .Queue import ArrayDeque, ArrayQueue, LinkedDeque, LinkedQueue
-from .SearchTree import AVLTreeMap, RedBlackTreeMap, SplayTreeMap
-from .Stack import ArrayStack, LinkedStack
-from .Tree import LinkedBinaryTree
+from .graph import Graph
+from .linkedlists import Doublellist, Singlellist
+from .maps import ChainHashMap, ProbeHashMap, SortedTableMap
+from .positionallist import PositionalList
+from .queue import ArrayDeque, ArrayQueue, LinkedDeque, LinkedQueue
+from .searchtree import AVLTreeMap, RedBlackTreeMap, SplayTreeMap
+from .stack import ArrayStack, LinkedStack
+from .tree import LinkedBinaryTree
 
 __all__ = [
     "Graph",

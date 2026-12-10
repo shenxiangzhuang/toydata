@@ -1,6 +1,6 @@
 import pytest
 
-from toydata.Queue import ArrayDeque, ArrayQueue, LinkedDeque, LinkedQueue
+from toydata.queue import ArrayDeque, ArrayQueue, LinkedDeque, LinkedQueue
 from toydata.utils import Empty
 
 

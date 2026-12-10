@@ -1,7 +1,7 @@
 from collections.abc import Iterator
 from typing import cast
 
-from toydata.LinkedLists import _DoubleNode, _DoublyLinkedBase
+from toydata.linkedlists import _DoubleNode, _DoublyLinkedBase
 
 
 class PositionalList[T](_DoublyLinkedBase[T]):

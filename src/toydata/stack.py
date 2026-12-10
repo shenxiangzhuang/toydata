@@ -1,4 +1,4 @@
-from toydata.LinkedLists import Singlellist
+from toydata.linkedlists import Singlellist
 from toydata.utils import Empty
 
 

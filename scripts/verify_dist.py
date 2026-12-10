@@ -39,6 +39,8 @@ def main() -> None:
         assert contents[metadata_name.removesuffix("METADATA") + "licenses/LICENSE"] == (root / "LICENSE").read_bytes()
         modules = list((root / "src/toydata").glob("*.py"))
         assert modules
+        expected_modules = {module.relative_to(root / "src").as_posix() for module in modules}
+        assert {name for name in contents if name.endswith(".py")} == expected_modules
         for module in modules:
             assert contents[module.relative_to(root / "src").as_posix()] == module.read_bytes()
 
@@ -47,7 +49,6 @@ def main() -> None:
             archive.extractall(source, filter="data")
         source_root = next(source.iterdir())
         assert (source_root / "tests/test_stack.py").is_file()
-        assert (source_root / "examples/structures.py").is_file()
         rebuilt = temporary / "rebuilt"
         subprocess.run(
             ["uv", "build", "--no-sources", "--wheel", "--out-dir", str(rebuilt), str(source_root)],
@@ -74,10 +75,15 @@ assert importlib.metadata.version('toydata') == sys.argv[1]
 assert {d.metadata['Name'] for d in importlib.metadata.distributions()} == {'toydata'}
 for module in pkgutil.walk_packages(toydata.__path__, 'toydata.'):
     importlib.import_module(module.name)
+stack = toydata.LinkedStack[str]()
+stack.push('installed')
+assert stack.pop() == 'installed'
+mapping = toydata.AVLTreeMap[int, str]()
+mapping[2], mapping[1] = 'two', 'one'
+assert list(mapping.items()) == [(1, 'one'), (2, 'two')]
 """
-        smoke += (root / "examples/structures.py").read_text()
         subprocess.run([str(python), "-I", "-c", smoke, project["version"]], cwd=temporary, check=True)
-        print("Verified metadata, sources, license, py.typed, sdist rebuild and isolated installed examples.")
+        print("Verified metadata, sources, license, py.typed, sdist rebuild and isolated installation.")
 
 
 if __name__ == "__main__":

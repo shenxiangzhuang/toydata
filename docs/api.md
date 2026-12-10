@@ -1,21 +1,21 @@
 # API reference
 
-::: toydata.LinkedLists
+::: toydata.linkedlists
 
-::: toydata.Stack
+::: toydata.stack
 
-::: toydata.Queue
+::: toydata.queue
 
-::: toydata.PositionalList
+::: toydata.positionallist
 
-::: toydata.PriorityQueue
+::: toydata.priorityqueue
 
-::: toydata.Maps
+::: toydata.maps
 
-::: toydata.Tree
+::: toydata.tree
 
-::: toydata.SearchTree
+::: toydata.searchtree
 
-::: toydata.Graph
+::: toydata.graph
 
 ::: toydata.utils
