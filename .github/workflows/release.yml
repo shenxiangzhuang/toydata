@@ -24,7 +24,7 @@ jobs:
       - run: uv run --locked --no-default-groups --group docs zensical build --strict
       - run: uv build --no-sources
       - run: uv run --locked python scripts/verify_dist.py
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: distributions
           path: dist/*
